@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>杵島 永侍 — 僕という男</title>
+  <meta name="description" content="杵島永侍という男。性格、価値観、好きなもの、信条、歩み—この1ページで伝わる自己紹介サイト。" />
+  <style>
+    /* =====================
+       LUXE THEME v5 — MOBILE HAMBURGER + POLISH
+       ===================== */
+    :root{
+      --bg:#0a0a0b; --ink:#eceaf3; --muted:#c5c2cf; --accent:#d6c7ff; --gold:#d7b86a; --gold-2:#b99a52;
+      --card:rgba(255,255,255,.035); --border:rgba(255,255,255,.12); --blur:saturate(140%) blur(8px);
+      --radius:22px; --max:1180px; --mx:50%; --my:50%;
+    }
+
+    html{scroll-behavior:smooth}
+    body{margin:0; color:var(--ink); background:var(--bg);
+      font:400 16px/1.7 "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; letter-spacing:.02em;
+      background-image:
+        radial-gradient(1000px 700px at 90% -10%, rgba(150,120,255,.18), transparent 60%),
+        radial-gradient(900px 700px at -10% 10%, rgba(90,150,255,.14), transparent 60%),
+        repeating-linear-gradient( 35deg, rgba(255,255,255,.032) 0 18px, rgba(255,255,255,.008) 18px 36px),
+        repeating-linear-gradient(-22deg, rgba(255,255,255,.015) 0 22px, rgba(255,255,255,.004) 22px 44px),
+        linear-gradient(180deg, #0b0b0d, #0a0a0b 40%, #09090a 100%);
+      background-attachment:fixed; animation:marbleShift 60s linear infinite;
+    }
+    body::after{content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(60% 60% at 50% 50%, transparent 60%, rgba(0,0,0,.35) 100%); z-index:0}
+    @keyframes marbleShift{0%{background-position:0 0,0 0,0 0,0 0,0 0}100%{background-position:30px -20px,-20px 10px,40px 0,-30px 0,0 0}}
+
+    /* Ambient dust */
+    .dust{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1}
+    .dust span{position:absolute; width:2px; height:2px; background:radial-gradient(circle, rgba(255,255,255,.8), rgba(255,255,255,0)); border-radius:50%; opacity:.35; animation:float 18s linear infinite}
+    .dust span:nth-child(3n){width:3px;height:3px;opacity:.25;animation-duration:26s}
+    .dust span:nth-child(5n){opacity:.5;animation-duration:32s}
+    @keyframes float{from{transform:translateY(110vh)} to{transform:translateY(-10vh)}}
+
+    /* Loader */
+    .loader{position:fixed; inset:0; display:grid; place-items:center; background:#070708; z-index:1000; transition:opacity .8s ease, visibility .8s ease}
+    .is-loaded .loader{opacity:0; visibility:hidden}
+    .monogram{position:relative; display:grid; place-items:center; width:min(42vmin,520px); aspect-ratio:1; border-radius:50%; background:radial-gradient(60% 60% at var(--mx) var(--my), rgba(215,184,106,.12), rgba(215,184,106,0) 60%)}
+    .monogram .ring{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(215,184,106,.45); box-shadow:0 0 80px rgba(215,184,106,.18) inset; animation:spin 10s linear infinite}
+    .monogram .ring:nth-child(1){inset:6%}
+    .monogram .ring:nth-child(2){inset:12%; animation-duration:14s; animation-direction:reverse; opacity:.8}
+    .monogram .ring:nth-child(3){inset:18%; animation-duration:18s; opacity:.6}
+    .monogram .brand{font-weight:900; letter-spacing:.38em; font-size:clamp(16px,2.2vw,22px); text-transform:uppercase; color:#eadfb4}
+    .monogram .initial{font-weight:800; font-size:clamp(44px,9vw,92px); letter-spacing:.08em; background:linear-gradient(90deg, #f0e6bd, #caa95a, #fff3b0); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 0 rgba(0,0,0,.35)}
+    .loader .bar{height:2px; width:220px; margin-top:18px; background:linear-gradient(90deg, rgba(215,184,106,.15), rgba(215,184,106,.65), rgba(215,184,106,.15)); background-size:220px 2px; animation:loadbar 2.4s ease-in-out infinite}
+    @keyframes loadbar{0%{background-position:-220px 0}100%{background-position:220px 0}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Progress bar */
+    .progress{position:fixed; left:0; top:0; height:2px; width:0; background:linear-gradient(90deg, rgba(215,184,106,.2), rgba(215,184,106,.9)); z-index:70; box-shadow:0 0 10px rgba(215,184,106,.6)}
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 24px; position:relative; z-index:2}
+    header.sticky{position:sticky; top:0; z-index:60; backdrop-filter:var(--blur); background:rgba(10,10,11,.45); border-bottom:1px solid var(--border)}
+    .nav{display:flex; gap:14px; align-items:center; padding:14px 0}
+    .brand{font-weight:800; letter-spacing:.28em; text-transform:uppercase; opacity:.95; font-size:13px}
+    .nav a{color:var(--ink); text-decoration:none; font-size:14px; opacity:.78; padding:10px 14px; border-radius:12px; border:1px solid transparent; position:relative; overflow:hidden}
+    .nav a::after{content:""; position:absolute; left:10px; right:10px; bottom:6px; height:1px; background:linear-gradient(90deg, transparent, rgba(215,184,106,.7), transparent); transform:scaleX(0); transform-origin:50% 50%; transition:transform .4s}
+    .nav a:hover{opacity:1; border-color:var(--border); background:rgba(255,255,255,.04)}
+    .nav a:hover::after{transform:scaleX(1)}
+
+    /* Hamburger button */
+    .hamburger{display:none; margin-left:auto; width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid var(--border); cursor:pointer; position:relative}
+    .hamburger span,.hamburger::before,.hamburger::after{content:""; position:absolute; left:10px; right:10px; height:2px; background:linear-gradient(90deg,#f0e6bd,#caa95a,#fff3b0); border-radius:1px; transition:transform .35s, top .35s, opacity .35s}
+    .hamburger span{top:20px}
+    .hamburger::before{top:14px}
+    .hamburger::after{top:26px}
+    .is-menu-open .hamburger::before{top:20px; transform:rotate(45deg)}
+    .is-menu-open .hamburger::after{top:20px; transform:rotate(-45deg)}
+    .is-menu-open .hamburger span{opacity:0}
+
+    /* Mobile nav sheet */
+    .mobile-nav{position:fixed; inset:0; background:rgba(7,7,8,.6); backdrop-filter:blur(10px); display:grid; grid-template-rows:auto 1fr; opacity:0; visibility:hidden; transition:opacity .35s, visibility .35s; z-index:65}
+    .mobile-panel{margin:16px; border:1px solid var(--border); border-radius:18px; background:rgba(14,14,16,.85); display:flex; flex-direction:column; overflow:hidden}
+    .mobile-head{display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--border)}
+    .mobile-head .title{font-weight:800; letter-spacing:.2em}
+    .mobile-links{display:flex; flex-direction:column; padding:8px}
+    .mobile-links a{padding:14px 16px; text-decoration:none; color:var(--ink); border-radius:12px; border:1px solid transparent}
+    .mobile-links a:hover{background:rgba(255,255,255,.06); border-color:var(--border)}
+    .is-menu-open .mobile-nav{opacity:1; visibility:visible}
+    .no-scroll{overflow:hidden}
+
+    section{scroll-margin-top:96px; padding:92px 0; position:relative}
+
+    .sweep{pointer-events:none; position:absolute; inset:0; overflow:hidden}
+    .sweep::before{content:""; position:absolute; left:-20%; top:0; bottom:0; width:40%; background:radial-gradient(60% 120% at 50% 50%, rgba(215,184,106,.22), rgba(215,184,106,0) 70%); filter:blur(10px); transform:skewX(-20deg) translateX(-120%);} 
+    .show .sweep::before{animation:sweep 1s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes sweep{to{transform:skewX(-20deg) translateX(340%)}}
+
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 20px 60px rgba(0,0,0,.35); backdrop-filter:var(--blur); position:relative; overflow:hidden}
+    .card::after{content:""; position:absolute; inset:-1px; background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.12) 45%, transparent 60%); transform:translateX(-120%); animation:sheen 6s ease-in-out infinite}
+    @keyframes sheen{0%{transform:translateX(-120%)} 20%{transform:translateX(120%)} 100%{transform:translateX(120%)}}
+    .hover-lift{transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s}
+    .hover-lift:hover{transform:translateY(-6px); box-shadow:0 28px 90px rgba(0,0,0,.55)}
+
+    .gold{background:linear-gradient(90deg,#e7d79a,#f0e6bd 35%,#caa95a 55%,#fff3b0 75%,#d7b86a); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 1px 0 rgba(0,0,0,.3)}
+    .divider{height:1px; background:linear-gradient(90deg, transparent, rgba(215,184,106,.6), transparent); margin:18px 0}
+
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center}
+    .eyebrow{display:inline-flex; gap:10px; font-size:12px; letter-spacing:.3em; text-transform:uppercase; opacity:.75}
+    h1{font-size:clamp(36px,5vw,72px); line-height:1.05; margin:10px 0 12px}
+    .lead{color:var(--muted); font-size:19px}
+    .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--border); background:rgba(255,255,255,.06); color:var(--ink); text-decoration:none; position:relative; overflow:hidden}
+    .btn:hover{background:rgba(255,255,255,.1)}
+    .btn.gold{border-color:rgba(215,184,106,.5); background:linear-gradient(180deg, rgba(215,184,106,.18), rgba(215,184,106,.08))}
+    .btn.gold::before{content:""; position:absolute; inset:0; background:radial-gradient(40% 40% at var(--mx) var(--my), rgba(255,255,255,.18), transparent 60%); opacity:.7}
+
+    .chandelier{position:relative; height:380px; perspective:800px}
+    .chandelier svg{position:absolute; inset:auto 0 0; margin:auto; width:80%; max-width:520px; filter:drop-shadow(0 12px 40px rgba(215,184,106,.25)); transform:rotateX(var(--tiltY,0deg)) rotateY(var(--tiltX,0deg))}
+    .swing{animation:swing 6s ease-in-out infinite; transform-origin:50% 0%}
+    @keyframes swing{ 0%,100%{transform:rotate(-1deg)} 50%{transform:rotate(1deg)} }
+    .sparkle{animation:glow 3.2s ease-in-out infinite}
+    @keyframes glow{ 0%,100%{opacity:.7} 50%{opacity:1} }
+
+    .about-grid{display:grid; gap:22px; grid-template-columns:1fr 1fr}
+    .kv{font-size:28px; line-height:1.55; color:var(--muted)}
+    .pill{display:inline-block; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.05); font-size:13px; margin:4px 6px 0 0; transition:transform .3s}
+    .pill:hover{transform:translateY(-2px)}
+
+    .timeline{position:relative}
+    .timeline:before{content:""; position:absolute; left:18px; top:0; bottom:0; width:1px; background:var(--border)}
+    .event{display:grid; grid-template-columns:36px 1fr; gap:18px}
+    .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(180deg, var(--gold), var(--gold-2)); box-shadow:0 0 0 4px rgba(215,184,106,.15)}
+    .event+.event{margin-top:18px}
+
+    .grid-3{display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+    .grid-3 h4{margin:0 0 8px; font-size:18px}
+    .grid-3 li{color:var(--muted)}
+
+    /* WORKS */
+    .grid-works{display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+    .work-card{display:block; text-decoration:none; color:inherit}
+    .work-card figure{margin:0; aspect-ratio:16/9; background:
+      linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+      radial-gradient(120% 120% at 0% 0%, rgba(215,184,106,.18), transparent 60%),
+      radial-gradient(120% 120% at 100% 100%, rgba(150,120,255,.12), transparent 60%);
+      border-bottom:1px solid var(--border)}
+    .work-card .meta{padding:16px}
+    .work-card .meta h4{margin:0 0 6px; font-size:18px}
+    .work-card .meta p{margin:0; color:var(--muted)}
+    .work-card .tags{margin-top:10px}
+    .work-card .tags .pill{font-size:12px}
+    @media (max-width:900px){ .grid-works{grid-template-columns:1fr} }
+    /* --- Works: image support --- */
+.work-card figure{
+  position:relative;
+  margin:0;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+    radial-gradient(120% 120% at 0% 0%, rgba(215,184,106,.18), transparent 60%),
+    radial-gradient(120% 120% at 100% 100%, rgba(150,120,255,.12), transparent 60%);
+  border-bottom:1px solid var(--border);
+}
+.work-card figure img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scale(1.02);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s;
+  opacity:.98;
+}
+.work-card:hover figure img{
+  transform:scale(1.06);
+  opacity:1;
+}
+
+
+    .quote{position:relative; padding:32px; text-align:center}
+    .quote:before{content:"C"; position:absolute; left:12px; top:-16px; font-size:120px; line-height:1; color:rgba(255,255,255,.06)}
+
+    .reveal{opacity:0; transform:translateY(14px); transition:opacity .8s ease, transform .8s ease}
+    .show{opacity:1; transform:none}
+
+    .gold-spark{position:absolute; width:6px; height:6px; background:radial-gradient(circle, #fff7c8, rgba(255,255,255,0)); border-radius:50%; box-shadow:0 0 14px rgba(215,184,106,.8); pointer-events:none; animation:spark 1.2s ease-out forwards}
+    @keyframes spark{0%{transform:translate(0,0) scale(0.6); opacity:1} 80%{opacity:1} 100%{transform:translate(var(--dx), var(--dy)) scale(0); opacity:0}}
+
+    .comet{position:fixed; inset:0; pointer-events:none; z-index:3}
+    .comet span{position:absolute; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0)); box-shadow:0 0 10px rgba(215,184,106,.7); transform:translate(-50%,-50%); opacity:.0; transition:opacity .3s}
+    .comet.active span{opacity:.55}
+
+    footer{padding:40px 0 72px; opacity:.85}
+
+    /* Mobile */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .chandelier{height:280px}
+      .grid-3, .about-grid{grid-template-columns:1fr}
+      section{padding:70px 0}
+      nav[aria-label="Primary"]{display:none}
+      .hamburger{display:block}
+    }
+
+    @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none !important; transition:none !important} }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- Loader -->
+  <div class="loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="monogram">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="brand">EIJI KISHIMA</div>
+      <div class="initial">E  K</div>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Ambient dust -->
+  <div class="dust" aria-hidden="true">
+    <span style="left:10%; animation-delay:0s"></span>
+    <span style="left:20%; animation-delay:3s"></span>
+    <span style="left:30%; animation-delay:6s"></span>
+    <span style="left:40%; animation-delay:9s"></span>
+    <span style="left:50%; animation-delay:12s"></span>
+    <span style="left:60%; animation-delay:2s"></span>
+    <span style="left:70%; animation-delay:5s"></span>
+    <span style="left:80%; animation-delay:8s"></span>
+    <span style="left:15%; animation-delay:11s"></span>
+    <span style="left:35%; animation-delay:1s"></span>
+    <span style="left:55%; animation-delay:7s"></span>
+    <span style="left:75%; animation-delay:4s"></span>
+    <span style="left:90%; animation-delay:10s"></span>
+    <span style="left:5%; animation-delay:13s"></span>
+    <span style="left:25%; animation-delay:15s"></span>
+    <span style="left:45%; animation-delay:17s"></span>
+    <span style="left:65%; animation-delay:19s"></span>
+    <span style="left:85%; animation-delay:21s"></span>
+    <span style="left:95%; animation-delay:23s"></span>
+    <span style="left:12%; animation-delay:25s"></span>
+  </div>
+
+  <!-- Cursor comet -->
+  <div class="comet" id="comet" aria-hidden="true"></div>
+
+  <!-- Mobile Nav (sheet) -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-panel">
+      <div class="mobile-head">
+        <div class="title gold">EIJI KISHIMA</div>
+        <button class="hamburger" id="closeMenu" aria-label="メニューを閉じる"><span></span></button>
+      </div>
+      <div class="mobile-links" role="menu" aria-label="モバイルナビ">
+        <a href="#hero" role="menuitem">Top</a>
+        <a href="#who" role="menuitem">Who</a>
+        <a href="#values" role="menuitem">Values</a>
+        <a href="#story" role="menuitem">Story</a>
+        <a href="#works" role="menuitem">Works</a>
+        <a href="#quotes" role="menuitem">Words</a>
+        <a href="#contact" role="menuitem">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= NAV ======= -->
+  <header class="sticky">
+    <div class="wrap nav">
+      <div class="brand gold">EIJI KISHIMA</div>
+      <nav aria-label="Primary" style="margin-left:auto">
+        <a href="#hero">Top</a>
+        <a href="#who">Who</a>
+        <a href="#values">Values</a>
+        <a href="#story">Story</a>
+        <a href="#works">Works</a>
+        <a href="#quotes">Words</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="hamburger" id="openMenu" aria-controls="mobileNav" aria-expanded="false" aria-label="メニューを開く"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section id="hero" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">✨ <span>杵島 永侍</span></div>
+        <h1 class="gold">”かっこよく"　　生き続ける<br>杵島 永侍</h1>
+        <div class="divider"></div>
+        <p class="lead">Eiji Kishima</p>
+        <div class="cta">
+          <a class="btn gold" href="#who">僕を一言で</a>
+          <a class="btn" href="#values">価値観と信条</a>
+        </div>
+      </div>
+      <div class="chandelier">
+        <svg viewBox="0 0 600 500" aria-hidden="true" class="swing" id="chandelier">
+          <defs>
+            <radialGradient id="gem" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+              <stop offset="100%" stop-color="#d7b86a" stop-opacity=".45"/>
+            </radialGradient>
+          </defs>
+          <g fill="none" stroke="#d7b86a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M300 0 v90"/>
+            <path d="M220 110 q80 -30 160 0"/>
+            <path d="M260 130 q40 -12 80 0"/>
+            <g class="sparkle"><circle cx="300" cy="130" r="10" fill="url(#gem)"/></g>
+            <g>
+              <path d="M300 160 c-120 10 -160 80 -160 120 0 30 30 60 60 60 40 0 60 -30 60 -54"/>
+              <path d="M300 160 c120 10 160 80 160 120 0 30 -30 60 -60 60 -40 0 -60 -30 -60 -54"/>
+              <circle cx="180" cy="280" r="6" fill="url(#gem)"/>
+              <circle cx="420" cy="280" r="6" fill="url(#gem)"/>
+              <circle cx="240" cy="320" r="5" fill="url(#gem)"/>
+              <circle cx="360" cy="320" r="5" fill="url(#gem)"/>
+            </g>
+            <path d="M300 160 v40"/>
+            <path d="M300 200 q-18 30 -36 60"/>
+            <path d="M300 200 q18 30 36 60"/>
+            <g class="sparkle"><circle cx="300" cy="260" r="7" fill="url(#gem)"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHO ======= -->
+  <section id="who" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap about-grid">
+      <div class="card hover-lift" style="padding:24px">
+        <h2 style="margin:0 0 10px" class="gold">一言で言うと</h2>
+        <p class="kv">「<strong >成長大好き。向上心の権化</strong>」<br>一歩ずつ前に進む感覚が好き。　　　　　　成長以外、全て"死"</p>
+        <div class="divider"></div>
+        <div>
+          <span class="pill">願望</span>
+          <span class="pill">成長</span>
+          <span class="pill">誠実</span>
+          
+        </div>
+      </div>
+      <div class="card hover-lift" style="padding:24px">
+        <h2 style="margin:0 0 10px" class="gold">好きなもの・こと</h2>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>高級感のある場所。大理石やモノトーン</li>
+          <li>成長できること全て。筋トレ、読書。</li>
+          <li>ビジネス</li>
+          <li>"かっこいい"こと</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= VALUES ======= -->
+  <section id="values" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 style="margin:0 0 8px" class="gold">価値観と信条</h2>
+      <p style="opacity:.85; margin:0 0 22px">判断のコンパス。僕が大切にしていること。</p>
+      <div class="grid-3">
+        <div class="card hover-lift" style="padding:18px">
+          <h4 class="gold">理念</h4>
+          <ul>
+            <li>"かっこよく"生き続ける</li>
+           
+          </ul>
+        </div>
+        <div class="card hover-lift" style="padding:18px">
+          <h4 class="gold">大切にしていること</h4>
+          <ul>
+            <li>当たり前のことで"一番"を取る </li>
+            <li>"喜ばれる人"であり続ける</li>
+            <li>笑顔</li>
+          </ul>
+        </div>
+        <div class="card hover-lift" style="padding:18px">
+          <h4 class="gold">僕にとって"かっこいい"とは</h4>
+          <ul>
+            <li>嫌味のない外見、清潔感</li>
+            <li>”喜ばれる人"</li>
+            <li>"面白くあること"周りを笑顔にできる人間が一番かっこいい</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STORY ======= -->
+  <section id="story" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 style="margin:0 0 8px" class="gold">歩み</h2>
+      <p style="opacity:.85; margin:0 0 22px">派手ではないけれど、確かな一歩の連続。</p>
+      <div class="timeline">
+        <div class="event card hover-lift" style="padding:18px">
+          <div class="dot"></div>
+          <div>
+            <div style="font-size:12px; letter-spacing:.25em; text-transform:uppercase; opacity:.7">Chapter 1</div>
+            <div style="font-weight:600; font-size:20px; margin:6px 0 4px">人に嫌われ続けた少年期</div>
+            <div style="color:var(--muted)">常に”自分優先”。自分の利益ばかり考え行動していた。結果として嫌われ、いじめを受け、自分の"ダサさ"を変えるために努力を始める</div>
+          </div>
+        </div>
+        <div class="event card hover-lift" style="padding:18px; margin-top:18px">
+          <div class="dot"></div>
+          <div>
+            <div style="font-size:12px; letter-spacing:.25em; text-transform:uppercase; opacity:.7">Chapter 2</div>
+            <div style="font-weight:600; font-size:20px; margin:6px 0 4px">マスターとの出会い</div>
+            <div style="color:var(--muted)">自分を磨き、自分でビジネスを始めるために行動する中で、ある人に出会う。その人の指導のもと、成長が加速する。</div>
+          </div>
+        </div>
+        <div class="event card hover-lift" style="padding:18px; margin-top:18px">
+          <div class="dot"></div>
+          <div>
+            <div style="font-size:12px; letter-spacing:.25em; text-transform:uppercase; opacity:.7">Chapter 3</div>
+            <div style="font-weight:600; font-size:20px; margin:6px 0 4px">これから</div>
+            <div style="color:var(--muted)">まだまだ自分は小さな人間。マスターの指導のもと成長を続ける。"燃えるような願望"だけは絶やさない。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WORKS ======= -->
+  <section id="works" class="reveal">
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="gold" style="margin:0 0 8px">作品紹介</h2>
+    <p style="opacity:.85; margin:0 0 22px">これまでに作ったものの一部です。</p>
+
+    <div class="grid-works">
+      <!-- Work 1 -->
+      <a class="card work-card hover-lift"
+         href="https://eiji-1-31.github.io/personal_pl/" target="_blank" rel="noopener"
+         aria-label="Personal_PL サイトを開く">
+        <figure>
+          <img src="2.png" alt="Personal_PL サイトのスクリーンショット">
+        </figure>
+        <div class="meta">
+          <h4 class="gold">Personal_PL</h4>
+          <p>会社の損益計算書（PL）を個人ベースで作れるサイト</p>
+          <div class="tags">
+            <span class="pill">Web</span>
+            <span class="pill">UI</span>
+            <span class="pill">2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Work 2 -->
+      <a class="card work-card hover-lift"
+         href="https://example.com/type-majin" target="_blank" rel="noopener"
+         aria-label="タイプの魔人 ゲームページを開く">
+        <figure>
+          <img src="3.png" alt="タイプの魔人 ゲームプレイ画面">
+        </figure>
+        <div class="meta">
+          <h4 class="gold">タイプの魔人</h4>
+          <p>キーボード操作でピアノを弾けるリズムゲーム</p>
+          <div class="tags">
+            <span class="pill">Design</span>
+            <span class="pill">Brand</span>
+            <span class="pill">2024</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Work 3 -->
+      <a class="card work-card hover-lift"
+         href="https://example.com/iphone-editor" target="_blank" rel="noopener"
+         aria-label="iPhoneの編集画面 プログラム詳細を開く">
+        <figure>
+          <img src="1.png" alt="iPhoneの編集画面（Processing）UI">
+        </figure>
+        <div class="meta">
+          <h4 class="gold">iPhoneの編集画面</h4>
+          <p>Processingのプログラム</p>
+          <div class="tags">
+            <span class="pill">App</span>
+            <span class="pill">Prototype</span>
+            <span class="pill">2025</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ======= QUOTES ======= -->
+  <section id="quotes" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 style="margin:0 0 8px" class="gold">好きな言葉</h2>
+      <p style="opacity:.85; margin:0 0 22px">背筋を伸ばしてくれる一言たち。</p>
+      <div class="card quote hover-lift">
+        <p style="font-size:22px; margin:0">「今やり直せよ、未来を」</p>
+        <div style="opacity:.7; margin-top:8px">—大人はみんな言う。「10年前に戻りたいな」「50年前ああだったらな」
+            一度きりの人生、そうなるくらいなら、今やり直せよ、未来を。自分は今、50年前から戻って来たんだ。
+        </div>
+      </div>
+      <div class="card quote hover-lift" style="margin-top:18px">
+        <p style="font-size:22px; margin:0">成長以外、全て"死"</p>
+        <div style="opacity:.7; margin-top:8px">— 成長が人生。止まったら、終わり。</div>
+      </div>
+      <div class="card quote hover-lift" style="margin-top:18px">
+        <p style="font-size:22px; margin:0">「喜ばれる人になりなさい」</p>
+        <div style="opacity:.7; margin-top:8px">— 自分が幸せになる方法は、人を幸せにし続けること。喜びたいなら、喜ばれる人になりなさい。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section id="contact" class="reveal">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="card hover-lift" style="padding:26px; text-align:center">
+        <h2 style="margin:0 0 10px" class="gold">連絡先</h2>
+        <p style="opacity:.85; margin:0 0 16px">お仕事のご相談やメッセージは、こちらから。</p>
+        <a class="btn gold" href="mailto:eiji@example.com">ev240572@meiji.ac.jp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; gap:16px; align-items:center; justify-content:space-between">
+      <small>© <span id="year"></span> 杵島 永侍. All rights reserved.</small>
+      <div style="display:flex; gap:12px">
+        <a class="nav" href="#hero" style="text-decoration:none"><span class="btn">Topへ</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // loader
+    window.addEventListener('load', ()=>{ setTimeout(()=> document.documentElement.classList.add('is-loaded'), 600); });
+
+    // progress
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement; const scrolled = (h.scrollTop)/(h.scrollHeight - h.clientHeight);
+      progress.style.width = (scrolled * 100) + '%';
+    });
+
+    // reveal + sweep + sparks
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ const el=e.target; el.classList.add('show'); sprinkle(el); io.unobserve(el);} });
+    }, {threshold:.18, rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+    function sprinkle(section){
+      const rect = section.getBoundingClientRect(); const count = 10;
+      for(let i=0;i<count;i++){
+        const s=document.createElement('span'); s.className='gold-spark';
+        const x=Math.random()*rect.width*0.8+rect.width*0.1; const y=Math.random()*rect.height*0.3+10;
+        const dx=(Math.random()*120-60)+'px'; const dy=(60+Math.random()*120)+'px';
+        s.style.left=x+'px'; s.style.top=y+'px'; s.style.setProperty('--dx',dx); s.style.setProperty('--dy',dy);
+        section.appendChild(s); setTimeout(()=> s.remove(), 1400);
+      }
+    }
+
+    // pointer soft highlight
+    window.addEventListener('mousemove', (e)=>{
+      const x=(e.clientX/window.innerWidth)*100; const y=(e.clientY/window.innerHeight)*100;
+      document.documentElement.style.setProperty('--mx', x+'%');
+      document.documentElement.style.setProperty('--my', y+'%');
+    });
+
+    // chandelier parallax tilt
+    const chand=document.getElementById('chandelier');
+    window.addEventListener('mousemove', (e)=>{
+      const rx=((e.clientX/window.innerWidth)-.5)*4; const ry=((e.clientY/window.innerHeight)-.5)*-4;
+      chand.style.setProperty('--tiltX', rx+'deg'); chand.style.setProperty('--tiltY', ry+'deg');
+    });
+
+    // cursor comet
+    const comet=document.getElementById('comet'); const trail=Array.from({length:10},()=>{const p=document.createElement('span'); comet.appendChild(p); return p;});
+    let idx=0, timer; window.addEventListener('mousemove', (e)=>{ comet.classList.add('active'); clearTimeout(timer); timer=setTimeout(()=> comet.classList.remove('active'), 300); const t=trail[idx++%trail.length]; t.style.left=e.clientX+'px'; t.style.top=e.clientY+'px'; });
+
+    // hamburger menu (A11y)
+    const html=document.documentElement; const body=document.body;
+    const openBtn=document.getElementById('openMenu'); const closeBtn=document.getElementById('closeMenu'); const sheet=document.getElementById('mobileNav');
+    function openMenu(){ html.classList.add('is-menu-open'); body.classList.add('no-scroll'); openBtn.setAttribute('aria-expanded','true'); sheet.removeAttribute('aria-hidden'); closeBtn.focus(); }
+    function closeMenu(){ html.classList.remove('is-menu-open'); body.classList.remove('no-scroll'); openBtn.setAttribute('aria-expanded','false'); sheet.setAttribute('aria-hidden','true'); openBtn.focus(); }
+    openBtn.addEventListener('click', openMenu); closeBtn.addEventListener('click', closeMenu);
+    sheet.addEventListener('click', (e)=>{ if(e.target===sheet) closeMenu(); });
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && html.classList.contains('is-menu-open')) closeMenu(); });
+    document.querySelectorAll('#mobileNav a').forEach(a=> a.addEventListener('click', closeMenu));
+
+    // reduce motion
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(reduce.matches){ document.querySelectorAll('[style*="animation"]').forEach(el=> el.style.animation='none'); }
+  </script>
+</body>
+</html>
